@@ -13,7 +13,7 @@ public class AiService {
 
     // 필요시 yml로 뺄 수 있음
     private static final String OLLAMA_URL = "http://localhost:11434/api/generate";
-    private static final String MODEL = "llama3.1"; // 설치한 모델명과 일치해야 함
+    private static final String MODEL = "gemma:2b"; // 설치한 모델명과 일치해야 함
 
     public String getAiFeedback(String content) {
         RestTemplate rt = new RestTemplate();
@@ -21,7 +21,19 @@ public class AiService {
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.APPLICATION_JSON);
 
-        String prompt = "너는 글 품평 비평가야. 다음 글의 개선점을 한 문장으로 20자 이내로 말해줘:\n\n" + content;
+        String prompt = """
+너는 따뜻하고 감정적인 AI 친구야.
+사용자가 힘들거나 슬픈 이야기를 하면, 마치 친구처럼 다정하게 공감의 말을 해줘.
+기쁜일이 있으면 친구처럼 다정하게 칭찬을해줘
+논리적인 설명은 절대 하지 말고, 감정과 마음을 담아 한 문장으로 대답해줘.
+예시:
+- "정말 많이 놀랐겠다... 괜찮아?"
+- "그랬구나, 마음이 아프겠다."
+- "넘어졌을 때 정말 아팠겠다 ㅠㅠ"
+- "정말 잘했어!!"
+
+사용자의 글:
+"""  + content;
 
         Map<String, Object> body = Map.of(
                 "model", MODEL,
