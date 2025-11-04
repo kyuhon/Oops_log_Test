@@ -28,6 +28,15 @@ dependencies {
     implementation 'org.projectlombok:lombok'           // ✅ Lombok 추가
     annotationProcessor 'org.projectlombok:lombok'
 
+    // ✅ JSON 직렬화용 (Jackson 포함됨)
+    implementation 'com.fasterxml.jackson.core:jackson-databind'
+
+    // ✅ MyBatis
+    implementation 'org.mybatis.spring.boot:mybatis-spring-boot-starter:3.0.3'
+
+    // ✅ MariaDB JDBC Driver
+    runtimeOnly 'org.mariadb.jdbc:mariadb-java-client'
+
 }
 
 tasks.named('test') {
